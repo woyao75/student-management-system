@@ -12,7 +12,6 @@ import java.util.concurrent.atomic.AtomicLong;
 
 @Repository
 public class StudentMapperImpl implements StudentMapper {
-
     private final ConcurrentMap<String,Student> studentMap = new ConcurrentHashMap<>();
     private final AtomicLong sequence = new AtomicLong();
 
