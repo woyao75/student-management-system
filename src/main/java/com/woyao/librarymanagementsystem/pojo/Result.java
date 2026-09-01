@@ -6,7 +6,7 @@ public class Result {
     private Object data;
 
     public static Result success(){
-        return Result.success();
+        return Result.success(null);
     }
 
     public static Result success(Object data){
