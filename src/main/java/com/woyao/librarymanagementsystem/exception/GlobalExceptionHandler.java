@@ -1,10 +1,13 @@
 package com.woyao.librarymanagementsystem.exception;
 
 import com.woyao.librarymanagementsystem.pojo.Result;
+import jakarta.validation.ConstraintViolationException;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+@Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -17,7 +20,19 @@ public class GlobalExceptionHandler {
                 .findFirst()
                 .map(error -> error.getDefaultMessage())
                 .orElse("参数校验失败");
+        log.info("请求参数校验失败");
+        return Result.error(message);
+    }
 
+    // 处理 @PathVariable、@RequestParam 等方法参数校验异常
+    @ExceptionHandler(ConstraintViolationException.class)
+    public Result handleConstraintViolation(ConstraintViolationException e){
+        String message = e.getConstraintViolations()
+                .stream()
+                .findFirst()
+                .map(violation -> violation.getMessage())
+                .orElse("参数校验失败");
+        log.info("请求参数校验失败");
         return Result.error(message);
     }
 

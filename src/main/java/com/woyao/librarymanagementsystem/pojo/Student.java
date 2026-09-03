@@ -18,7 +18,7 @@ public class Student implements Serializable {
     @Max(value = 120, message = "Age must not exceed 120")
     private Integer age;
 
-    @NotNull(message = "Grade must not be blank")
+    @NotBlank(message = "Grade must not be blank")
     @Size(max = 30,message = "Grade must not exceed 30 characters")
     private String grade;
 

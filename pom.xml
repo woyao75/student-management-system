@@ -43,6 +43,11 @@
             <artifactId>spring-boot-starter-webmvc-test</artifactId>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional> <!-- 或者写 <scope>provided</scope> -->
+        </dependency>
     </dependencies>
 
     <build>
