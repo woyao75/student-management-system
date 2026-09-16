@@ -1,7 +1,6 @@
 package com.woyao.librarymanagementsystem.service.Impl;
 
 import com.woyao.librarymanagementsystem.mapper.StudentMapper;
-import com.woyao.librarymanagementsystem.mapper.impl.StudentMapperImpl;
 import com.woyao.librarymanagementsystem.pojo.Student;
 import com.woyao.librarymanagementsystem.service.StudentService;
 import org.springframework.stereotype.Service;
@@ -29,13 +28,14 @@ public class StudentServiceImpl implements StudentService {
 
     @Override
     public Student add(Student student) {
-        return studentMapper.insert(student);
+        int rows = studentMapper.insert(student);
+        return rows == 1 ? student : null;
     }
 
     @Override
     public Student update(Student student) {
-        return studentMapper.existsById(student.getId())
-                ? studentMapper.update(student) : null;
+        int rows = studentMapper.update(student);
+        return rows == 1 ? student : null;
     }
 
     @Override

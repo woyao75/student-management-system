@@ -1,5 +1,9 @@
 spring:
   application:
     name: library-management-system
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/studentManagementSystem
+    username: root
+    password: 123456
 server:
   port: 8080
