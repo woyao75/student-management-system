@@ -2,7 +2,7 @@ spring:
   application:
     name: library-management-system
   datasource:
-    url: jdbc:mysql://127.0.0.1:3306/studentManagementSystem
+    url: jdbc:mysql://127.0.0.1:3306/student_management_system
     username: root
     password: 123456
 server:
